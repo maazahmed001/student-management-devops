@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Student Management System</h1>
+        <p class="subtitle">DevOps Assignment #2 &mdash; SEN-429</p>
+      </div>
+      <div class="badges">
+        <span id="versionBadge" class="badge badge-primary">v1.0.0</span>
+        <span id="storageBadge" class="badge badge-neutral">Checking...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card">
+      <h2 id="formTitle">Add Student</h2>
+      <form id="studentForm" novalidate>
+        <input type="hidden" id="studentId" />
+
+        <div class="field">
+          <label for="rollNumber">Enrollment / Roll Number</label>
+          <input id="rollNumber" type="text" placeholder="e.g., 02-131232-109" required />
+        </div>
+
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input id="name" type="text" placeholder="e.g., Ali Khan" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" placeholder="e.g., ali.khan@student.bahria.edu.pk" required />
+        </div>
+
+        <div class="field">
+          <label for="department">Department</label>
+          <input id="department" type="text" placeholder="e.g., Software Engineering" required />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="btn btn-primary">Add Student</button>
+          <button type="button" id="cancelBtn" class="btn btn-secondary hidden">Cancel Edit</button>
+        </div>
+
+        <p id="statusMessage" class="status-message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>All Students</h2>
+        <span id="studentCount" class="count-pill">0 total</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Roll No.</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Department</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentsBody">
+            <tr>
+              <td colspan="6" class="empty-state">Loading students...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
