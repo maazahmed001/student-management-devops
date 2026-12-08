@@ -1,0 +1,41 @@
+name: Student Management CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - development
+      - 'feature/**'
+  pull_request:
+    branches:
+      - main
+      - development
+
+jobs:
+  build-and-test:
+    name: Build, Lint, Test & Docker Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run code quality & syntax checks
+        run: npm run lint
+
+      - name: Build application
+        run: npm run build
+
+      - name: Execute automated tests
+        run: npm test
+
+      - name: Verify Docker image build
+        run: docker build -t student-mgmt:ci .
