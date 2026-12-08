@@ -1,0 +1,56 @@
+---
+- name: Configure Student Management Application Environment
+  hosts: app_servers
+  gather_facts: true
+
+  vars:
+    app_dir: /opt/student-management
+    app_env: production
+    app_port: 5000
+    app_version: "1.0.0"
+    db_host: db
+    db_name: student_db
+    db_user: student_user
+    db_password: student_pass
+
+  tasks:
+    - name: Install required system dependencies (curl and git)
+      ansible.builtin.package:
+        name:
+          - curl
+          - git
+        state: present
+
+    - name: Create application deployment directory
+      ansible.builtin.file:
+        path: "{{ app_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Configure application environment (.env) from template
+      ansible.builtin.template:
+        src: templates/app.env.j2
+        dest: "{{ app_dir }}/.env"
+        mode: "0644"
+
+    - name: Deploy application runtime configuration file
+      ansible.builtin.copy:
+        dest: "{{ app_dir }}/app-config.json"
+        mode: "0644"
+        content: |
+          {
+            "appName": "Student Management System",
+            "version": "{{ app_version }}",
+            "environment": "{{ app_env }}",
+            "port": {{ app_port }},
+            "managedBy": "Ansible"
+          }
+
+    - name: Verify environment file exists
+      ansible.builtin.stat:
+        path: "{{ app_dir }}/.env"
+      register: env_file_status
+
+    - name: Confirm configuration status
+      ansible.builtin.debug:
+        msg: "Configuration verified at {{ app_dir }}/.env (exists={{ env_file_status.stat.exists }})"
