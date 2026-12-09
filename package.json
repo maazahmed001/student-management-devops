@@ -1,6 +1,6 @@
 {
   "name": "student-management-system",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Web-based Student Management System for DevOps Assignment #2 (SEN-429)",
   "main": "src/server.js",
   "scripts": {
